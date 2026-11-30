@@ -101,7 +101,7 @@ function requestJson({ method, urlString, apiKey, body = null, timeoutMs = 15000
     const headers = {
       Authorization: `DeepL-Auth-Key ${cleanKey}`,
       Accept: 'application/json',
-      'User-Agent': 'DeepLDesktopLite/1.0.0'
+      'User-Agent': 'DeedleLite/1.0.0'
     };
 
     if (payload) {

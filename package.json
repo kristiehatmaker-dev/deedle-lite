@@ -1,9 +1,9 @@
 {
-  "name": "deepl-desktop-lite",
+  "name": "deedle-lite",
   "version": "1.0.0",
-  "description": "经典版 DeepL 本地桌面翻译客户端（支持 DeepL API Free / Pro 密钥、全局快捷键与系统托盘）",
+  "description": "Deedle Lite 本地桌面翻译客户端（支持接入翻译 API 密钥、全局快捷键与系统托盘）",
   "main": "src/main/main.js",
-  "author": "Local Translator",
+  "author": "Deedle Lite",
   "license": "MIT",
   "scripts": {
     "start": "electron .",
@@ -12,8 +12,8 @@
     "build:win-portable": "electron-builder --win portable --x64"
   },
   "build": {
-    "appId": "com.local.deepl.lite",
-    "productName": "DeepL Lite",
+    "appId": "com.local.deedle.lite",
+    "productName": "Deedle Lite",
     "asar": true,
     "files": [
       "src/**/*",
@@ -24,15 +24,11 @@
       "target": [
         {
           "target": "portable",
-          "arch": [
-            "x64"
-          ]
+          "arch": ["x64"]
         },
         {
           "target": "nsis",
-          "arch": [
-            "x64"
-          ]
+          "arch": ["x64"]
         }
       ],
       "icon": "assets/icon.png",
@@ -43,7 +39,7 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "DeepL Lite"
+      "shortcutName": "Deedle Lite"
     }
   },
   "devDependencies": {

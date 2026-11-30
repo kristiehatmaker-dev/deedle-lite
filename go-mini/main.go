@@ -86,9 +86,9 @@ func newConfigStore() *ConfigStore {
 	baseDir, err := os.UserConfigDir()
 	if err != nil || baseDir == "" {
 		home, _ := os.UserHomeDir()
-		baseDir = filepath.Join(home, ".deepl-desktop-lite")
+		baseDir = filepath.Join(home, ".deedle-lite")
 	} else {
-		baseDir = filepath.Join(baseDir, "deepl-desktop-lite")
+		baseDir = filepath.Join(baseDir, "deedle-lite")
 	}
 	cs := &ConfigStore{
 		filePath: filepath.Join(baseDir, "config.json"),
@@ -445,7 +445,7 @@ func main() {
 		httpReq, _ := http.NewRequest(http.MethodPost, baseURL+"/v2/translate", bytes.NewReader(rawReq))
 		httpReq.Header.Set("Authorization", "DeepL-Auth-Key "+apiKey)
 		httpReq.Header.Set("Content-Type", "application/json")
-		httpReq.Header.Set("User-Agent", "DeepLDesktopLite/1.0.0")
+		httpReq.Header.Set("User-Agent", "DeedleLite/1.0.0")
 
 		started := time.Now()
 		resp, err := httpClient.Do(httpReq)
@@ -529,7 +529,7 @@ func main() {
 		baseURL, planType := resolveBaseURL(apiKey, customEp)
 		httpReq, _ := http.NewRequest(http.MethodGet, baseURL+"/v2/usage", nil)
 		httpReq.Header.Set("Authorization", "DeepL-Auth-Key "+apiKey)
-		httpReq.Header.Set("User-Agent", "DeepLDesktopLite/1.0.0")
+		httpReq.Header.Set("User-Agent", "DeedleLite/1.0.0")
 
 		resp, err := httpClient.Do(httpReq)
 		if err != nil {

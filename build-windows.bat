@@ -1,5 +1,5 @@
 @echo off
-title DeepL Lite - Build Windows EXE
+title Deedle Lite - Build Windows EXE
 cd /d "%~dp0"
 where node >nul 2>nul
 if errorlevel 1 (

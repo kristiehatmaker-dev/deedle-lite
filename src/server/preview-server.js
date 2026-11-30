@@ -12,7 +12,7 @@ const RENDERER_DIR = path.join(__dirname, '..', 'renderer');
 const ASSETS_DIR = path.join(__dirname, '..', '..', 'assets');
 
 const configStore = new ConfigStore(
-  process.env.DEEPL_LITE_CONFIG_DIR || path.join(os.homedir(), '.deepl-desktop-lite')
+  process.env.DEEPL_LITE_CONFIG_DIR || path.join(os.homedir(), '.deedle-lite')
 );
 
 const MIME_TYPES = {
@@ -215,7 +215,7 @@ const server = http.createServer(async (req, res) => {
 });
 
 const onListening = () => {
-  console.log(`DeepL Lite local server running at http://${HOST || 'localhost'}:${PORT}`);
+  console.log(`Deedle Lite local server running at http://${HOST || 'localhost'}:${PORT}`);
 };
 
 if (HOST) {

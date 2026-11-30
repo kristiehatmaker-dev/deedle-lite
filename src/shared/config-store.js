@@ -25,7 +25,7 @@ const DEFAULT_CONFIG = {
 
 class ConfigStore {
   constructor(storageDir) {
-    this.storageDir = storageDir || path.join(os.homedir(), '.deepl-desktop-lite');
+    this.storageDir = storageDir || path.join(os.homedir(), '.deedle-lite');
     this.filePath = path.join(this.storageDir, 'config.json');
     this.data = { ...DEFAULT_CONFIG };
     this.load();

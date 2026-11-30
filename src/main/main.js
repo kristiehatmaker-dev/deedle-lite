@@ -84,7 +84,7 @@ function rebuildTrayMenu() {
 
   const contextMenu = Menu.buildFromTemplate([
     {
-      label: '显示 DeepL Lite 主窗口',
+      label: '显示 Deedle Lite 主窗口',
       click: () => showAndFocusWindow()
     },
     {
@@ -139,7 +139,7 @@ function createTray() {
   }
 
   tray = new Tray(icon);
-  tray.setToolTip('DeepL Lite - 本地翻译客户端');
+  tray.setToolTip('Deedle Lite - 本地翻译客户端');
   tray.on('click', () => {
     if (!mainWindow) return;
     if (mainWindow.isVisible() && !mainWindow.isMinimized()) {
@@ -166,7 +166,7 @@ function createMainWindow() {
     alwaysOnTop: Boolean(cfg.alwaysOnTop),
     backgroundColor: cfg.theme === 'dark' ? '#16191e' : '#f2f4f7',
     icon: iconPath,
-    title: 'DeepL Lite',
+    title: 'Deedle Lite',
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,

@@ -1,14 +1,18 @@
-# DeepL Lite — 经典版桌面翻译客户端（本地 API 密钥直连）
+# Deedle Lite — 极简本地桌面翻译客户端
 
-这是一个还原**老版 DeepL 桌面客户端**纯净体验的本地翻译程序，专为日常**查词、短语与段落互译**设计，无广告、无多余侧边栏干扰，直接通过你自己的 **DeepL API 密钥**（支持 `:fx` 免费版与 Pro 专业版）连接官方接口。
+**Deedle Lite** 是一款专注**日常查词、短语与段落互译**的轻量本地桌面翻译客户端，采用清爽双栏界面设计，无广告、无多余侧边栏干扰，支持填入你自己的 **DeepL API v2 密钥**（兼容 `:fx` 免费版与 Pro 专业版）本地直连翻译。
+
+> *声明：本项目（Deedle Lite）为独立开发的第三方开源本地工具，仅通过用户自行配置的官方开发者 API 接口通信，与 DeepL SE 无官方隶属或背书关系。*
+
+---
 
 ## 直接下载免安装 `.exe`（无需安装 Node.js）
 
-点击下方任意链接即可直接下载到电脑双击运行（也位于仓库 [`releases/`](./releases) 目录下）：
+点击下方任意链接即可直接下载到电脑双击运行（文件同样位于仓库 [`releases/`](./releases) 目录下）：
 
-- **[点击直接下载 `DeepL-Lite-Portable.exe`（71 MB，完整 Electron 桌面版）](https://github.com/kristiehatmaker-dev/deepl-desktop-lite/raw/main/releases/DeepL-Lite-Portable.exe)**：内置独立内核、无边框标题栏、窗口置顶图钉、系统托盘驻留及 `Alt + D` 全局快捷键。
-- **[点击直接下载 `DeepL-Lite.exe`（6.6 MB，超轻量极速版）](https://github.com/kristiehatmaker-dev/deepl-desktop-lite/raw/main/releases/DeepL-Lite.exe)**：Go 原生单文件编译，双击 0.2 秒弹出独立窗口，同样支持 `Alt + D` 全局剪贴板取词翻译。
-- **[点击直接下载 `DeepL-Lite-Exe.zip`（2.7 MB，轻量版压缩包）](https://github.com/kristiehatmaker-dev/deepl-desktop-lite/raw/main/releases/DeepL-Lite-Exe.zip)**。
+- **[点击直接下载 `Deedle-Lite-Portable.exe`（71 MB，完整 Electron 桌面版）](https://github.com/kristiehatmaker-dev/deedle-lite/raw/main/releases/Deedle-Lite-Portable.exe)**：内置独立内核、无边框标题栏、窗口置顶图钉、系统托盘驻留及 `Alt + D` 全局快捷键。
+- **[点击直接下载 `Deedle-Lite.exe`（6.6 MB，超轻量极速版）](https://github.com/kristiehatmaker-dev/deedle-lite/raw/main/releases/Deedle-Lite.exe)**：Go 原生单文件编译，双击 0.2 秒弹出独立窗口，同样支持 `Alt + D` 全局剪贴板取词翻译。
+- **[点击直接下载 `Deedle-Lite-Exe.zip`（2.7 MB，轻量版压缩包）](https://github.com/kristiehatmaker-dev/deedle-lite/raw/main/releases/Deedle-Lite-Exe.zip)**。
 
 > 首次在 Windows 双击若弹出蓝色 *“Windows 已保护你的电脑”*，点击 **「更多信息」→「仍要运行」** 即可。进入程序后点击右上角 **「API 密钥」** 填入你的密钥并保存即可使用。
 
@@ -17,11 +21,11 @@
 ## 功能亮点
 
 - **经典双栏纯净界面**：左原文、右译文，针对单词/短语自动放大字号，长段落自动优化行距，支持深色/浅色主题切换。
-- **专属 API 密钥管理与额度查询**：
+- **独立 API 密钥配置与额度查询**：
   - 点击顶部 **「API 密钥」** 按钮即可随时填入或更换密钥。
-  - 自动识别 `:fx` 结尾的 **DeepL API Free**（`api-free.deepl.com`）与 **API Pro**（`api.deepl.com`），也支持自定义接口地址。
+  - 自动识别 `:fx` 结尾的免费版密钥（`api-free.deepl.com`）与专业版密钥（`api.deepl.com`），也支持自定义接口地址。
   - 内置 **「测试并查额度」**，实时查看当月已用字符数与剩余配额。
-  - 密钥仅保存在你本机系统的用户数据目录（Windows 下为 `%APPDATA%\deepl-desktop-lite\config.json`），不会写死在源码中。
+  - 密钥仅保存在你本机系统的用户数据目录（Windows 下为 `%APPDATA%\deedle-lite\config.json`），不会写死在源码中。
 - **智能中英双向互译**：当源语言保持「自动检测」时，输入外文自动译为中文，输入中文自动切换译为英文，无需频繁手动点互换。
 - **PDF 合并断行 & 省额度模式**：
   - 一键合并从论文 / PDF 复制出来的多余断行。
@@ -33,39 +37,13 @@
 
 ---
 
-## 在 Windows 上运行与打包指南
+## 从源码运行或自行打包
 
-### 前置条件
-确保电脑已安装 [Node.js LTS](https://nodejs.org/)（建议 v20 或 v22+）。
-> 如果国内安装 Electron 较慢，可先在命令行执行：
-> ```powershell
-> npm config set registry https://registry.npmmirror.com
-> $env:ELECTRON_MIRROR="https://npmmirror.com/mirrors/electron/"
-> ```
+确保电脑已安装 [Node.js LTS](https://nodejs.org/)（v20 / v22+）：
 
-### 方式一：直接双击启动桌面端
-1. 双击运行目录中的 **`start-windows.bat`**（首次运行会自动安装依赖并启动客户端）。
-2. 或者在终端执行：
-   ```bash
-   npm install
-   npm start
-   ```
-
-### 方式二：打包成独立 `.exe` 程序（便携单文件 + 安装包）
-1. 双击运行 **`build-windows.bat`**，或在终端执行：
-   ```bash
-   npm run build:win
-   ```
-2. 打包完成后，`dist/` 目录下会生成：
-   - `DeepL Lite-1.0.0-x64-portable.exe`（免安装单文件版，放到任意位置双击即用）
-   - `DeepL Lite-1.0.0-x64-nsis.exe`（标准安装包，支持生成桌面快捷方式）
-
-### 方式三：轻量本地网页模式（无需安装 Electron）
-如果你想在零第三方依赖下快速跑起来：
-```bash
-npm run preview
-```
-浏览器访问 `http://127.0.0.1:3456` 即可使用同一套翻译后端与界面。
+- 双击 **`start-windows.bat`**：自动通过国内镜像安装依赖并启动 Electron 客户端。
+- 双击 **`start-instant.bat`**：零依赖秒开本地独立应用窗口模式。
+- 双击 **`build-windows.bat`**：在 `dist/` 目录打包生成便携版 `.exe`。
 
 ---
 

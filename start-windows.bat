@@ -1,5 +1,5 @@
 @echo off
-title DeepL Lite - Electron Launcher
+title Deedle Lite - Electron Launcher
 cd /d "%~dp0"
 where node >nul 2>nul
 if errorlevel 1 (
@@ -27,6 +27,6 @@ if not exist "node_modules\electron\dist\electron.exe" (
     exit /b 1
   )
 )
-echo Launching DeepL Lite ...
+echo Launching Deedle Lite ...
 start "" "%~dp0node_modules\electron\dist\electron.exe" "%~dp0."
 exit /b 0
