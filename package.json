@@ -1,0 +1,56 @@
+{
+  "name": "deepl-desktop-lite",
+  "version": "1.0.0",
+  "description": "经典版 DeepL 本地桌面翻译客户端（支持 DeepL API Free / Pro 密钥、全局快捷键与系统托盘）",
+  "main": "src/main/main.js",
+  "author": "Local Translator",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "preview": "node src/server/preview-server.js",
+    "build:win": "electron-builder --win --x64",
+    "build:win-portable": "electron-builder --win portable --x64"
+  },
+  "build": {
+    "appId": "com.local.deepl.lite",
+    "productName": "DeepL Lite",
+    "asar": true,
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.png",
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "DeepL Lite"
+    }
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "allowScripts": {
+    "electron": true
+  }
+}
