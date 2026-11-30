@@ -4,11 +4,11 @@
 
 ## 直接下载免安装 `.exe`（无需安装 Node.js）
 
-前往 [**GitHub Releases 下载页面**](https://github.com/kristiehatmaker-dev/deepl-desktop-lite/releases/tag/v1.0.0) 直接下载以下任一版本双击运行：
+点击下方任意链接即可直接下载到电脑双击运行（也位于仓库 [`releases/`](./releases) 目录下）：
 
-- **[`DeepL-Lite-Portable.exe`](https://github.com/kristiehatmaker-dev/deepl-desktop-lite/releases/download/v1.0.0/DeepL-Lite-Portable.exe)（71 MB，完整 Electron 桌面版）**：内置独立内核、无边框标题栏、窗口置顶图钉、系统托盘驻留及 `Alt + D` 全局快捷键。
-- **[`DeepL-Lite.exe`](https://github.com/kristiehatmaker-dev/deepl-desktop-lite/releases/download/v1.0.0/DeepL-Lite.exe)（6.6 MB，超轻量极速版）**：Go 原生单文件编译，双击 0.2 秒弹出独立窗口，同样支持 `Alt + D` 全局剪贴板取词翻译。
-- **[`DeepL-Lite-Exe.zip`](https://github.com/kristiehatmaker-dev/deepl-desktop-lite/releases/download/v1.0.0/DeepL-Lite-Exe.zip)（2.7 MB，轻量版压缩包）**。
+- **[点击直接下载 `DeepL-Lite-Portable.exe`（71 MB，完整 Electron 桌面版）](https://github.com/kristiehatmaker-dev/deepl-desktop-lite/raw/main/releases/DeepL-Lite-Portable.exe)**：内置独立内核、无边框标题栏、窗口置顶图钉、系统托盘驻留及 `Alt + D` 全局快捷键。
+- **[点击直接下载 `DeepL-Lite.exe`（6.6 MB，超轻量极速版）](https://github.com/kristiehatmaker-dev/deepl-desktop-lite/raw/main/releases/DeepL-Lite.exe)**：Go 原生单文件编译，双击 0.2 秒弹出独立窗口，同样支持 `Alt + D` 全局剪贴板取词翻译。
+- **[点击直接下载 `DeepL-Lite-Exe.zip`（2.7 MB，轻量版压缩包）](https://github.com/kristiehatmaker-dev/deepl-desktop-lite/raw/main/releases/DeepL-Lite-Exe.zip)**。
 
 > 首次在 Windows 双击若弹出蓝色 *“Windows 已保护你的电脑”*，点击 **「更多信息」→「仍要运行」** 即可。进入程序后点击右上角 **「API 密钥」** 填入你的密钥并保存即可使用。
 
