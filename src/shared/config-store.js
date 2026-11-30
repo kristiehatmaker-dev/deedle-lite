@@ -16,6 +16,7 @@ const DEFAULT_CONFIG = {
   preserveFormatting: true,
   formality: 'default',
   theme: 'light',
+  layoutMode: 'horizontal',
   alwaysOnTop: false,
   closeToTray: true,
   shortcutTranslateClipboard: 'Alt+D',

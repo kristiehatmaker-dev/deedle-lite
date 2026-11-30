@@ -1,11 +1,19 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="light" data-layout="horizontal">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Deedle Lite 本地桌面翻译客户端，支持兼容 DeepL API v2 密钥直连、词语与段落实时互译及 Windows 全局快捷键。" />
   <title>Deedle Lite — 本地翻译客户端</title>
   <link rel="icon" type="image/png" href="../../assets/icon.png" />
+  <script>
+    try {
+      const t = localStorage.getItem('deedle_theme');
+      const l = localStorage.getItem('deedle_layout_mode');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+      if (l === 'vertical' || l === 'horizontal') document.documentElement.setAttribute('data-layout', l);
+    } catch (_) {}
+  </script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -41,6 +49,21 @@
           </svg>
           <span>历史</span>
           <span id="historyCountBadge" class="badge-count" hidden>0</span>
+        </button>
+
+        <!-- Split Layout Switch (Horizontal Left/Right <-> Vertical Top/Bottom) -->
+        <button id="btnToggleLayout" type="button" class="tb-btn" title="切换左右分栏 / 上下分栏布局 (Ctrl+L)">
+          <!-- Horizontal Columns Icon -->
+          <svg id="iconLayoutHorizontal" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="2"/>
+            <line x1="12" y1="4" x2="12" y2="20"/>
+          </svg>
+          <!-- Vertical Stacked Icon -->
+          <svg id="iconLayoutVertical" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden>
+            <rect x="3" y="4" width="18" height="16" rx="2"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+          </svg>
+          <span id="labelLayoutMode">左右</span>
         </button>
 
         <!-- Theme Switch -->
@@ -371,7 +394,18 @@
 
           <!-- Section 2: Translation Preferences -->
           <div class="settings-section">
-            <h3 class="section-heading">翻译与交互习惯</h3>
+            <h3 class="section-heading">界面布局与交互习惯</h3>
+
+            <div class="toggle-row">
+              <div class="toggle-text">
+                <span class="toggle-title">主界面分栏布局</span>
+                <span class="toggle-desc">选择左右并排或上下分栏（也可随时点顶部工具栏「左右/上下」按钮或按 Ctrl+L 切换，自动记忆）</span>
+              </div>
+              <select id="selectLayoutMode" class="formality-select" style="height:32px;padding:0 10px;font-size:12.5px;">
+                <option value="horizontal">左右布局（左原文 · 右译文）</option>
+                <option value="vertical">上下布局（上原文 · 下译文）</option>
+              </select>
+            </div>
 
             <div class="toggle-row">
               <div class="toggle-text">

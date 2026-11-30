@@ -51,6 +51,7 @@ type AppConfig struct {
 	PreserveFormatting         bool          `json:"preserveFormatting"`
 	Formality                  string        `json:"formality"`
 	Theme                      string        `json:"theme"`
+	LayoutMode                 string        `json:"layoutMode"`
 	AlwaysOnTop                bool          `json:"alwaysOnTop"`
 	CloseToTray                bool          `json:"closeToTray"`
 	ShortcutTranslateClipboard string        `json:"shortcutTranslateClipboard"`
@@ -69,6 +70,7 @@ func defaultConfig() AppConfig {
 		PreserveFormatting:         true,
 		Formality:                  "default",
 		Theme:                      "light",
+		LayoutMode:                 "horizontal",
 		CloseToTray:                true,
 		ShortcutTranslateClipboard: "Alt+D",
 		ShortcutToggleWindow:       "Alt+Shift+D",

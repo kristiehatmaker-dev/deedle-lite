@@ -201,6 +201,7 @@
       preserveFormatting: true,
       formality: 'default',
       theme: 'light',
+      layoutMode: 'horizontal',
       alwaysOnTop: false,
       closeToTray: true,
       shortcutTranslateClipboard: 'Alt+D',
@@ -227,6 +228,10 @@
     apiStatusText: document.getElementById('apiStatusText'),
     btnToggleHistory: document.getElementById('btnToggleHistory'),
     historyCountBadge: document.getElementById('historyCountBadge'),
+    btnToggleLayout: document.getElementById('btnToggleLayout'),
+    iconLayoutHorizontal: document.getElementById('iconLayoutHorizontal'),
+    iconLayoutVertical: document.getElementById('iconLayoutVertical'),
+    labelLayoutMode: document.getElementById('labelLayoutMode'),
     btnToggleTheme: document.getElementById('btnToggleTheme'),
     iconThemeSun: document.getElementById('iconThemeSun'),
     iconThemeMoon: document.getElementById('iconThemeMoon'),
@@ -293,6 +298,7 @@
     quotaNumbersText: document.getElementById('quotaNumbersText'),
     quotaBarFill: document.getElementById('quotaBarFill'),
     inputCustomEndpoint: document.getElementById('inputCustomEndpoint'),
+    selectLayoutMode: document.getElementById('selectLayoutMode'),
     chkAutoTranslate: document.getElementById('chkAutoTranslate'),
     chkSmartAutoFlip: document.getElementById('chkSmartAutoFlip'),
     chkAutoCopyResult: document.getElementById('chkAutoCopyResult'),
@@ -309,7 +315,7 @@
   };
 
   /* ========================================================================
-     4. UI Helpers & Theme / Typography Adaptation
+     4. UI Helpers & Theme / Layout / Typography Adaptation
      ======================================================================== */
   function showToast(msg) {
     if (!el.toast) return;
@@ -326,6 +332,38 @@
     document.documentElement.setAttribute('data-theme', next);
     el.iconThemeSun.hidden = next !== 'dark';
     el.iconThemeMoon.hidden = next === 'dark';
+    try {
+      localStorage.setItem('deedle_theme', next);
+    } catch (_) {}
+  }
+
+  function applyLayout(layoutMode) {
+    const next = layoutMode === 'vertical' ? 'vertical' : 'horizontal';
+    document.documentElement.setAttribute('data-layout', next);
+    if (el.iconLayoutHorizontal && el.iconLayoutVertical && el.labelLayoutMode) {
+      el.iconLayoutHorizontal.hidden = next === 'vertical';
+      el.iconLayoutVertical.hidden = next !== 'vertical';
+      el.labelLayoutMode.textContent = next === 'vertical' ? '上下' : '左右';
+      el.btnToggleLayout.title =
+        next === 'vertical'
+          ? '当前：上下分栏 · 点击切换为左右分栏 (Ctrl+L)'
+          : '当前：左右分栏 · 点击切换为上下分栏 (Ctrl+L)';
+    }
+    try {
+      localStorage.setItem('deedle_layout_mode', next);
+    } catch (_) {}
+  }
+
+  async function toggleLayoutMode() {
+    const next = state.config.layoutMode === 'vertical' ? 'horizontal' : 'vertical';
+    state.config.layoutMode = next;
+    applyLayout(next);
+    await bridge.saveConfig({ layoutMode: next });
+    showToast(
+      next === 'vertical'
+        ? '已切换为上下布局（下次打开自动保持）'
+        : '已切换为左右布局（下次打开自动保持）'
+    );
   }
 
   function updateAdaptiveFontSize(text) {
@@ -873,6 +911,10 @@
     el.inputApiKey.type = 'password';
     el.btnToggleKeyVisibility.textContent = '显示';
     el.inputCustomEndpoint.value = state.config.customEndpoint || '';
+    if (el.selectLayoutMode) {
+      el.selectLayoutMode.value =
+        state.config.layoutMode === 'vertical' ? 'vertical' : 'horizontal';
+    }
     el.chkAutoTranslate.checked = Boolean(state.config.autoTranslate);
     el.chkSmartAutoFlip.checked = Boolean(state.config.smartAutoFlip);
     el.chkAutoCopyResult.checked = Boolean(state.config.autoCopyResult);
@@ -935,9 +977,15 @@
   }
 
   async function saveSettingsFromModal() {
+    const chosenLayout =
+      el.selectLayoutMode && el.selectLayoutMode.value === 'vertical'
+        ? 'vertical'
+        : 'horizontal';
+
     const patch = {
       apiKey: el.inputApiKey.value.trim(),
       customEndpoint: el.inputCustomEndpoint.value.trim(),
+      layoutMode: chosenLayout,
       autoTranslate: el.chkAutoTranslate.checked,
       smartAutoFlip: el.chkSmartAutoFlip.checked,
       autoCopyResult: el.chkAutoCopyResult.checked,
@@ -953,6 +1001,8 @@
     } else {
       Object.assign(state.config, patch);
     }
+
+    applyLayout(state.config.layoutMode);
 
     if (!state.config.apiKey) {
       state.usage = null;
@@ -1204,6 +1254,10 @@
     el.btnErrorOpenKey.addEventListener('click', () => openSettingsModal(true));
     el.btnErrorRetry.addEventListener('click', () => performTranslation());
 
+    if (el.btnToggleLayout) {
+      el.btnToggleLayout.addEventListener('click', () => toggleLayoutMode());
+    }
+
     el.btnToggleTheme.addEventListener('click', async () => {
       const next = state.config.theme === 'dark' ? 'light' : 'dark';
       state.config.theme = next;
@@ -1296,6 +1350,12 @@
         return;
       }
 
+      if (mod && !e.shiftKey && e.key.toLowerCase() === 'l') {
+        e.preventDefault();
+        toggleLayoutMode();
+        return;
+      }
+
       if (mod && e.key === ',') {
         e.preventDefault();
         openSettingsModal(true);
@@ -1369,6 +1429,7 @@
 
     state.effectiveTargetLang = state.config.targetLang || 'ZH-HANS';
     applyTheme(state.config.theme);
+    applyLayout(state.config.layoutMode);
     el.btnPinWindow.classList.toggle('active', Boolean(state.config.alwaysOnTop));
     updateApiStatusPill();
     updateHistoryBadge();
